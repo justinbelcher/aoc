@@ -1,19 +1,17 @@
-const getCounts = (input: string): Map<number, number> => {
+const frequencies = (input: string): [number, number][] => {
   const counts = new Map<number, number>();
-  for (const line of input.split(/\r?\n/)) {
-    const n = Number(line);
-    counts.set(n, (counts.get(n) ?? 0) + 1);
+  for (const line of input.split("\n")) {
+    const id = Number(line);
+    counts.set(id, (counts.get(id) ?? 0) + 1);
   }
-  return counts;
+  return [...counts];
 };
 
-const solve = (input: string, order: "desc" | "asc", limit = 3): number => {
-  const dir = order === "desc" ? -1 : 1;
-  return [...getCounts(input)]
-    .sort((a, b) => (a[1] - b[1]) * dir)
-    .slice(0, limit)
+const solve = (input: string, order: "asc" | "desc"): number =>
+  frequencies(input)
+    .sort((a, b) => (order === "desc" ? b[1] - a[1] : a[1] - b[1]))
+    .slice(0, 3)
     .reduce((acc, [id]) => acc * id, 1);
-};
 
 export const part1 = (input: string) => solve(input, "desc");
 export const part2 = (input: string) => solve(input, "asc");
